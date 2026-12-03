@@ -1,10 +1,65 @@
-# personal-corpus
+# Personal Signature
 
-**You are already being modeled. This builds that model *for you* — on your own machine, from your own data, pointed at your own goals.**
+**You are already being modeled. This builds that model for you, on your own machine, from your own data, pointed at your own goals.**
 
-<p align="center"><img src="docs/signal.svg" alt="Reclaim the model: your behavior is the highest-signal data about you that exists. Right now it trains someone else's model of you — to sell to you. personal-corpus builds it for you instead: a Content Profile, a Communication Signature, and a queryable substrate for your own AI apps." width="860"></p>
+<p align="center">
+  <img src="docs/visuals/01.webp" width="200" alt="Your trail already knows you: eleven export sources funnel into a one-paragraph portrait of a sample person.">
+  <img src="docs/visuals/02.webp" width="200" alt="Three buckets in, two portraits out: signal_in, communication and published become a Content Profile and a Communication Signature.">
+  <img src="docs/visuals/03.webp" width="200" alt="Eras, not snapshots: ten years of interests, with climbing fading and cooking rising after a move.">
+  <img src="docs/visuals/04.webp" width="200" alt="One voice, many registers: average length, exclamations and emoji for work email, family texts, close friends and public posts.">
+</p>
+<p align="center">
+  <img src="docs/visuals/05.webp" width="200" alt="Who reaches out first: initiation rate and sent to received balance by relationship type, with the strongest other reading.">
+  <img src="docs/visuals/06.webp" width="200" alt="Patterns you can see coming: three signals that moved together before each big change, and what an agent can do with that.">
+  <img src="docs/visuals/07.webp" width="200" alt="Honest about what it can't see: coverage by dimension, and a claim reported with its query, sample size and counter-reading.">
+  <img src="docs/visuals/08.webp" width="200" alt="Hand the link to your agent: a copyable line and what stays true about local, private data.">
+</p>
+<p align="center"><sub>Sample person. Every name and number in these frames is invented. The engine and CLI are named <code>personal-corpus</code>.</sub></p>
 
-The Python engine runs locally without network calls. A connected or cloud AI can receive any corpus content you give it; use local inference to keep analysis on your machine. You don't need every source — the whole system is built to work with whatever subset you have, and to tell you, honestly, what's thin.
+---
+
+## What it does
+
+Years of your own messages, posts, saves and watch history already describe how you think, talk and change. Personal Signature pulls those exports onto your machine, sorts them into one local database, and reads them for patterns you can act on.
+
+| Step | What it means | Where it lives |
+|---|---|---|
+| **Signal** | Your own exports: email, iMessage, WhatsApp, Slack, Instagram, X, Facebook, bookmarks, YouTube, Netflix, Yelp, plus anything as CSV or JSONL. | [`corpus-ingest`](skills/corpus-ingest/SKILL.md) sorts every item into `signal_in` (what you take in), `communication` (what you say) or `published` (what you put out). |
+| **Pattern** | Two portraits. A Content Profile of your interests by era. A Communication Signature: a voice block, a register map, and who reaches out first in each kind of relationship. | [`corpus-profile`](skills/corpus-profile/SKILL.md) for the one-page portraits, [`corpus-analyze`](skills/corpus-analyze/SKILL.md) for deep dives: interest evolution, life chapters, and where sources agree or contradict. |
+| **Anticipation** | Patterns that repeated before. Eras that shift after a move. Signals that moved together before your last few big changes. | Cross-source findings in `corpus-analyze`, each cited to a query with the strongest other reading next to it. |
+| **Guidance** | An agent that writes in your real voice and notices the setup for a change before you name it. | The voice block drops into any prompt. The corpus is a local base for your own apps and agents. |
+
+It is honest about gaps. [`coverage.py`](engine/coverage.py) reports what is thin, every claim traces to a query, and "not enough signal" counts as an answer.
+
+## When to use it
+
+- You want an agent to draft in your actual voice, by context, instead of a generic one.
+- You want to see how your interests, relationships and habits have moved over years, not just this month.
+- You want to know which of your patterns tend to show up before a big change, so you can see the next one coming.
+- You are building your own assistant and want a private, local layer of context about one person to build on.
+
+For frameworks and pacing (what to do with a pattern and when to say it), pair it with [Mirror Palace](https://github.com/TaylorONeal/mirror-palace).
+
+## Three ways to use it
+
+**1. Hand the link to your agent.** No install needed to start. Paste this to the agent you already use:
+
+```
+Read https://github.com/TaylorONeal/personal-signature and build in what fits how I work.
+Start with docs/FOR-YOUR-AGENT.md. Ask before writing anything about me.
+```
+
+[`docs/FOR-YOUR-AGENT.md`](docs/FOR-YOUR-AGENT.md) is written for that agent.
+
+**2. Run it yourself.** Python, no network calls from the engine. See [First run](#first-run).
+
+**3. Watch the walkthrough.** A [125-slide visual deck](https://tayloroneal.github.io/personal-signature/deck.html) covers the whole idea.
+
+---
+
+<p align="center"><img src="docs/signal.svg" alt="Reclaim the model: your behavior is the highest-signal data about you that exists. Right now it trains someone else's model of you, to sell to you. personal-corpus builds it for you instead: a Content Profile, a Communication Signature, and a queryable substrate for your own AI apps." width="860"></p>
+
+The Python engine runs locally without network calls. A connected or cloud AI can receive any corpus content you give it; use local inference to keep analysis on your machine. You don't need every source. The whole system is built to work with whatever subset you have, and to tell you, honestly, what's thin.
 
 ---
 
@@ -266,8 +321,8 @@ optional browser tests, migration choices, and supported storage boundaries.
 
 ## More from me
 
-I'm Taylor O'Neal. I work in product and analytics, teach at Miami University, and put the
-tools I actually use into the open.
+I'm Taylor O'Neal. I work in product and analytics, previously taught digital analytics and
+product management at Miami University, and put the tools I actually use into the open.
 
 - [tayloroneal.com](https://www.tayloroneal.com) for what I'm working on and how to reach me
 - [@businesstaylor](https://x.com/businesstaylor) on X, where I post build notes
