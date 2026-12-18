@@ -5,7 +5,7 @@
 <p align="center">
   <img src="docs/visuals/01.webp" width="200" alt="Your trail already knows you: eleven export sources funnel into a one-paragraph portrait of a sample person.">
   <img src="docs/visuals/02.webp" width="200" alt="Three buckets in, two portraits out: signal_in, communication and published become a Content Profile and a Communication Signature.">
-  <img src="docs/visuals/03.webp" width="200" alt="Eras, not snapshots: ten years of interests, with climbing fading and cooking rising after a move.">
+  <img src="docs/visuals/03.webp" width="200" alt="Eras, not snapshots: ten years of interests, with board games fading and cooking rising after a new job.">
   <img src="docs/visuals/04.webp" width="200" alt="One voice, many registers: average length, exclamations and emoji for work email, family texts, close friends and public posts.">
 </p>
 <p align="center">
@@ -26,7 +26,7 @@ Years of your own messages, posts, saves and watch history already describe how 
 |---|---|---|
 | **Signal** | Your own exports: email, iMessage, WhatsApp, Slack, Instagram, X, Facebook, bookmarks, YouTube, Netflix, Yelp, plus anything as CSV or JSONL. | [`corpus-ingest`](skills/corpus-ingest/SKILL.md) sorts every item into `signal_in` (what you take in), `communication` (what you say) or `published` (what you put out). |
 | **Pattern** | Two portraits. A Content Profile of your interests by era. A Communication Signature: a voice block, a register map, and who reaches out first in each kind of relationship. | [`corpus-profile`](skills/corpus-profile/SKILL.md) for the one-page portraits, [`corpus-analyze`](skills/corpus-analyze/SKILL.md) for deep dives: interest evolution, life chapters, and where sources agree or contradict. |
-| **Anticipation** | Patterns that repeated before. Eras that shift after a move. Signals that moved together before your last few big changes. | Cross-source findings in `corpus-analyze`, each cited to a query with the strongest other reading next to it. |
+| **Anticipation** | Patterns that repeated before. Eras that shift after a big change. Signals that moved together before your last few big changes. | Cross-source findings in `corpus-analyze`, each cited to a query with the strongest other reading next to it. |
 | **Guidance** | An agent that writes in your real voice and notices the setup for a change before you name it. | The voice block drops into any prompt. The corpus is a local base for your own apps and agents. |
 
 It is honest about gaps. [`coverage.py`](engine/coverage.py) reports what is thin, every claim traces to a query, and "not enough signal" counts as an answer.

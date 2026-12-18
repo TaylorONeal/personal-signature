@@ -20,7 +20,7 @@ Start with whatever sources your person already has. One or two is enough to beg
 
 - **A local corpus.** Run the engine on their machine against the exports they give you. Every item lands in one SQLite file, sorted into the three buckets.
 - **A voice block.** From the Communication Signature, keep a short description of how they write in each register (work email, family, close friends, public posts). Use it when you draft for them, matched to the setting.
-- **A Content Profile by era.** What they are into now, what came before, and what changed around big moves. Use it to suggest, not to label.
+- **A Content Profile by era.** What they are into now, what came before, and what changed around big life changes. Use it to suggest, not to label.
 - **Patterns with evidence.** For any pattern you surface, show the query, the numbers and the sample size, and put the strongest other reading next to it.
 - **Anticipation.** When the same few signals moved together before past changes, watch for them again and mention the setup early, gently, and only once it clears the evidence bar.
 - **Coverage first.** Run the coverage report before any claim, and say what is thin.
